@@ -15,7 +15,6 @@ class PDFBridgeEvince : public PDFBridge {
 private:
 	GDBusConnection* dbusConnection = nullptr;
 	GDBusProxy *windowProxy = nullptr;
-	GDBusProxy *daemonProxy = nullptr;
 
 	std::string selection = "";
 
