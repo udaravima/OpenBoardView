@@ -28,8 +28,8 @@ fi
 STRCOMPILE="$(color 2 Compiling)"
 RECOMPILE=false
 COMPILEDIR="release_build"
-COMPILEFLAGS="-DCMAKE_INSTALL_PREFIX="
 export DESTDIR="$(cd "$(dirname "$0")" && pwd)"
+COMPILEFLAGS="-DCMAKE_INSTALL_PREFIX= -DPython_EXECUTABLE=$DESTDIR/.venv/bin/python3"
 BUILDTYPE="$(color 6 release)"
 
 for arg in "$@"; do
