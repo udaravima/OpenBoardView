@@ -147,8 +147,8 @@ bool launchCustomFlatpak(const char *path) {
 void PDFBridgeEvince::OpenDocument(const PDFFile &pdfFile) {
 	CloseDocument();
 	auto pdfPath = pdfFile.getPath();
-	if (!filesystem::exists(pdfPath)) {
-		SDL_LogError(SDL_LOG_CATEGORY_ERROR, "PDFBridgeEvince PDF file does not exist");
+	if (pdfPath.empty() || !filesystem::exists(pdfPath)) { // PDF file does not exist, do not attempt to load
+		SDL_LogWarn(SDL_LOG_CATEGORY_APPLICATION, "PDFBridgeEvince: PDF file '%s' does not exist", pdfPath.string().c_str());
 		return;
 	}
 	GError *error = nullptr;
